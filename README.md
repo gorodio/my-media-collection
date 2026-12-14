@@ -4,7 +4,7 @@ A web app for tracking my personal collection of books, movies, TV shows, music 
 
 ## Stack
 
-- **Frontend:** React with TypeScript, built with Vite and styled with Tailwind CSS
+- **Frontend:** React with TypeScript, built with Vite and styled with CSS Modules
 - **Backend:** Ruby on Rails API
 - **Database:** PostgreSQL
 
