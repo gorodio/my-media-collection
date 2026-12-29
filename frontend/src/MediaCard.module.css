@@ -1,0 +1,51 @@
+.card {
+  height: 220px;
+  box-sizing: border-box;
+  border: 1px solid #4a5563;
+  border-top: 15px solid;
+  border-radius: 5px;
+  background-color: #1c232d;
+  color: #f5f7fa;
+  cursor: pointer;
+  font: inherit;
+}
+
+.card.open {
+  width: 220px;
+  padding: 15px;
+  text-align: start;
+  display: flex;
+  flex-direction: column; 
+  gap: 15px;
+}
+
+.card.closed {
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.vertical-title {
+  height: 180px;
+  writing-mode: vertical-lr;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.game {
+  border-top-color: #d9121f;
+}
+
+.movie {
+  border-top-color: #3f8f5b;
+}
+
+.book {
+  border-top-color: #e0b13a;
+}
+
+.music {
+  border-top-color: #3b78c9;
+}
