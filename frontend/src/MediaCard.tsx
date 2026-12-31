@@ -1,9 +1,10 @@
 import type { MediaItem } from "./types.ts"
 import styles from "./MediaCard.module.css"
-import { useState } from "react"
 
 type MediaCardProps = {
-  mediaItem: MediaItem
+  mediaItem: MediaItem,
+  isOpen: boolean,
+  setSelectedId: (id: number | null) => void
 }
 
 function specificMediaInfo(mediaItem: MediaItem): string {
@@ -19,12 +20,10 @@ function specificMediaInfo(mediaItem: MediaItem): string {
   }
 }
 
-function MediaCard({ mediaItem }: MediaCardProps) {
-  const [isOpen, setIsOpen] = useState(false)
-
+function MediaCard({ mediaItem, isOpen, setSelectedId }: MediaCardProps) {
   if (isOpen) {
     return (
-      <button className={`${styles.card} ${styles[mediaItem.mediaType]} ${styles.open}`} onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>
+      <button className={`${styles.card} ${styles[mediaItem.mediaType]} ${styles.open}`} onClick={() => setSelectedId(null)} aria-expanded={isOpen}>
         <span>Title: {mediaItem.title}</span>
         <span>Status: {mediaItem.status}</span>
         <span>Ownership: {mediaItem.ownership}</span>
@@ -33,7 +32,7 @@ function MediaCard({ mediaItem }: MediaCardProps) {
     )
   } else {
     return (
-      <button className={`${styles.card} ${styles[mediaItem.mediaType]} ${styles.closed}`} onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>
+      <button className={`${styles.card} ${styles[mediaItem.mediaType]} ${styles.closed}`} onClick={() => setSelectedId(mediaItem.id)} aria-expanded={isOpen}>
         <span className={styles["vertical-title"]}>{mediaItem.title}</span>
       </button>
     )
