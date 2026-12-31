@@ -1,10 +1,13 @@
-import styles from './App.module.css'
+import styles from "./App.module.css"
+import { sampleItems } from "./data.ts"
+import Shelf from "./Shelf.tsx"
 
 function App() {
   return (
     <main className={styles.page}>
       <h1 className={styles.title}>My Media Collection</h1>
-      <p className={styles.subtitle}>Vite, React, TypeScript and CSS Modules are working.</p>
+      <p className={styles.subtitle}>{sampleItems.length} items in collection</p>
+      <Shelf mediaItems={sampleItems} />
     </main>
   )
 }
